@@ -145,6 +145,34 @@ pre code{background:none;padding:0;font-size:inherit;color:inherit}
 footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
 .totop{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--paper);border:none;border-radius:4px;padding:8px 12px;font:500 12px "IBM Plex Mono",monospace;cursor:pointer;opacity:.85}
 
+/* highlighter */
+mark.hl{color:inherit;padding:0;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-y{background:rgba(255,212,0,.45)} mark.hl-g{background:rgba(70,200,90,.35)}
+mark.hl-b{background:rgba(60,150,255,.32)} mark.hl-p{background:rgba(255,80,140,.32)}
+mark.hl.flash{outline:2px solid var(--accent);outline-offset:1px}
+.hlbar{position:absolute;z-index:40;display:none;align-items:center;gap:6px;padding:6px 8px;background:var(--ink);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hlbar.show{display:flex}
+.hlbar button{border:none;cursor:pointer;font:500 12px "IBM Plex Mono",monospace}
+.hlbar .sw{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}
+.hlbar .sw.on{border-color:var(--paper)}
+.hlbar .sw[data-c=y]{background:#FFD400} .hlbar .sw[data-c=g]{background:#46C85A}
+.hlbar .sw[data-c=b]{background:#3C96FF} .hlbar .sw[data-c=p]{background:#FF508C}
+.hlbar .rm{background:none;color:var(--paper);padding:2px 6px;border-left:1px solid var(--ink2);margin-left:2px}
+.hlbtn{background:none;border:1px solid var(--rule);color:var(--ink2);font:inherit;font-size:12px;padding:2px 8px;border-radius:3px;cursor:pointer;width:100%;margin:0 0 6px;text-align:left}
+.hlbtn:hover{color:var(--ink);background:var(--paper2)}
+.hlpanel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:50;background:var(--paper);border-left:1px solid var(--rule);box-shadow:-8px 0 24px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.hlpanel.open{transform:none}
+.hlpanel .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.hlpanel .hd b{font:600 20px "Newsreader",serif}
+.hlpanel .hd button,.hlpanel .ft button{background:none;border:1px solid var(--rule);color:var(--ink2);font:12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:3px;cursor:pointer}
+.hlpanel .ls{overflow-y:auto;flex:1;padding:6px 18px 18px}
+.hlpanel .ls h5{font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:16px 0 6px}
+.hlpanel .it{display:block;width:100%;text-align:left;background:none;border:none;border-left:4px solid;padding:6px 10px;margin:4px 0;font:14px/1.45 "IBM Plex Sans",sans-serif;color:var(--ink);cursor:pointer}
+.hlpanel .it:hover{background:var(--paper2)}
+.hlpanel .it.y{border-color:#FFD400} .hlpanel .it.g{border-color:#46C85A} .hlpanel .it.b{border-color:#3C96FF} .hlpanel .it.p{border-color:#FF508C}
+.hlpanel .ft{padding:12px 18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2)}
+.hlpanel .none{color:var(--ink2);font-size:14px;margin-top:16px}
+
 .menu{display:none}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
@@ -154,7 +182,7 @@ footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
   main{padding-top:28px}
   .concepts .c{grid-template-columns:1fr;gap:2px}
 }
-@media print{.side,.menu,.totop,.search{display:none}.layout{display:block}.video{break-inside:avoid-page}}
+@media print{.side,.menu,.totop,.search,.hlbar,.hlpanel{display:none}.layout{display:block}.video{break-inside:avoid-page}}
 </style>
 </head>
 <body>
@@ -165,6 +193,7 @@ footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
     <input class="search" id="q" type="search" placeholder="Search a concept… ( / )" autocomplete="off">
     <div class="progress"><span id="prog">0 / {{TOTAL}} revised</span><button class="theme" id="theme" type="button">Theme</button></div>
     <div class="bar"><i id="bar"></i></div>
+    <button class="hlbtn" id="hlopen" type="button">✎ My highlights (0)</button>
     {{NAV}}
   </nav>
   <main>
@@ -173,6 +202,7 @@ footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
       <h1>System Design (HLD), <b>in simple words</b></h1>
       <p>Every video of the <a href="https://www.youtube.com/playlist?list={{PL}}" target="_blank" rel="noopener">System Design Tutorials (HLD) for Beginners</a> playlist, from L1 to L33 plus the bonus videos (OAuth 2.0, PKCE, Proxy, DB Indexing, Circuit Breaker, BookMyShow, Crash Course). Each section has a one-line summary, the concepts in plain language, diagrams of how things flow, comparison tables and a short list to remember for interviews.</p>
       <p>Tick <i>Revised</i> on a section to track progress (saved in this browser). Press <code>/</code> to search.</p>
+      <p><b>Highlight:</b> select any text and pick a colour (or press <code>h</code>). Click a highlight to change its colour or remove it. All highlights are saved in this browser and listed under <i>My highlights</i> in the sidebar.</p>
       <div class="legend">
         <span><i style="background:var(--n-client)"></i>Client / user</span>
         <span><i style="background:var(--n-svc)"></i>Server / service</span>
@@ -191,6 +221,18 @@ footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
 </div>
 <button class="menu" id="menu" type="button">Contents</button>
 <button class="totop" id="totop" type="button" onclick="scrollTo({top:0})">Top ↑</button>
+<div class="hlbar" id="hlbar" role="toolbar" aria-label="Highlight">
+  <button class="sw" data-c="y" title="Yellow" aria-label="Yellow"></button>
+  <button class="sw" data-c="g" title="Green" aria-label="Green"></button>
+  <button class="sw" data-c="b" title="Blue" aria-label="Blue"></button>
+  <button class="sw" data-c="p" title="Pink" aria-label="Pink"></button>
+  <button class="rm" id="hlrm" type="button">Remove</button>
+</div>
+<aside class="hlpanel" id="hlpanel" aria-label="My highlights">
+  <div class="hd"><b>My highlights</b><button id="hlclose" type="button">Close ✕</button></div>
+  <div class="ls" id="hllist"></div>
+  <div class="ft"><span>Saved in this browser</span><button id="hlclear" type="button">Clear all</button></div>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script>
 (function(){
@@ -267,6 +309,161 @@ footer{padding:48px 0 0;color:var(--ink2);font-size:13px}
   // opening a shared link like .../#l26 : jump after fonts/layout settle
   if (location.hash) window.addEventListener('load', function(){ jump(location.hash.slice(1), false); });
   onScroll();
+  // ---- highlighter (saved in localStorage as text offsets inside each section) ----
+  var hls = load('hld-hl', []), lastColor = load('hld-hl-color', 'y');
+  var bar = document.getElementById('hlbar'), rmBtn = document.getElementById('hlrm');
+  var pending = null, activeId = null;
+  function textNodes(sec){
+    var out = [], w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+      return n.parentNode.closest('svg,script,style,.meta') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  }
+  function fullText(sec){ return textNodes(sec).map(function(n){ return n.data; }).join(''); }
+  function rangeToOffsets(sec, r){
+    var acc = 0, start = -1, end = -1;
+    textNodes(sec).forEach(function(n){
+      if (r.intersectsNode(n)){
+        var s = n === r.startContainer ? r.startOffset : 0, e = n === r.endContainer ? r.endOffset : n.length;
+        if (e > s){ if (start < 0) start = acc + s; end = acc + e; }
+      }
+      acc += n.length;
+    });
+    return start < 0 ? null : { start: start, end: end };
+  }
+  function wrap(sec, h){
+    var acc = 0, segs = [];
+    textNodes(sec).forEach(function(n){
+      var a = Math.max(h.start, acc), b = Math.min(h.end, acc + n.length);
+      if (b > a) segs.push([n, a - acc, b - acc]);
+      acc += n.length;
+    });
+    segs.forEach(function(sg){
+      var n = sg[0];
+      if (!n.data.slice(sg[1], sg[2]).trim()) return;
+      if (sg[2] < n.length) n.splitText(sg[2]);
+      if (sg[1] > 0) n = n.splitText(sg[1]);
+      var m = document.createElement('mark');
+      m.className = 'hl hl-' + h.c; m.dataset.hl = h.id;
+      n.parentNode.insertBefore(m, n); m.appendChild(n);
+    });
+  }
+  function unwrap(id){
+    document.querySelectorAll('mark.hl[data-hl="' + id + '"]').forEach(function(m){
+      var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize();
+    });
+  }
+  function restore(){
+    hls = hls.filter(function(h){
+      var sec = document.getElementById(h.sec); if (!sec) return false;
+      var txt = fullText(sec);
+      if (txt.slice(h.start, h.end) !== h.text){            // notes changed: find the text again
+        var i = txt.indexOf(h.text); if (i < 0) return false;
+        h.start = i; h.end = i + h.text.length;
+      }
+      wrap(sec, h); return true;
+    });
+    save('hld-hl', hls);
+  }
+  function hideBar(){ bar.classList.remove('show'); pending = null; activeId = null; }
+  function showBar(rect, editing, color){
+    rmBtn.style.display = editing ? '' : 'none';
+    bar.querySelectorAll('.sw').forEach(function(s){ s.classList.toggle('on', s.dataset.c === color); });
+    bar.classList.add('show');
+    var x = rect.left + rect.width / 2 - bar.offsetWidth / 2 + window.pageXOffset;
+    var y = rect.top + window.pageYOffset - bar.offsetHeight - 10;
+    if (rect.top < bar.offsetHeight + 16) y = rect.bottom + window.pageYOffset + 10;
+    bar.style.left = Math.max(8 + window.pageXOffset, Math.min(x, window.pageXOffset + document.documentElement.clientWidth - bar.offsetWidth - 8)) + 'px';
+    bar.style.top = y + 'px';
+  }
+  function checkSelection(){
+    var sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed){ if (!activeId) hideBar(); return; }
+    var r = sel.getRangeAt(0), a = r.startContainer, b = r.endContainer;
+    var sa = (a.nodeType === 1 ? a : a.parentNode).closest('.video'), sb = (b.nodeType === 1 ? b : b.parentNode).closest('.video');
+    if (!sa || sa !== sb || !r.toString().trim()){ hideBar(); return; }
+    var off = rangeToOffsets(sa, r); if (!off){ hideBar(); return; }
+    activeId = null; pending = { sec: sa.id, start: off.start, end: off.end };
+    showBar(r.getBoundingClientRect(), false, null);
+  }
+  function addHighlight(c){
+    if (!pending) return;
+    var sec = document.getElementById(pending.sec);
+    var h = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sec: pending.sec, start: pending.start, end: pending.end,
+              c: c, text: fullText(sec).slice(pending.start, pending.end) };
+    wrap(sec, h); hls.push(h); save('hld-hl', hls);
+    lastColor = c; save('hld-hl-color', c);
+    window.getSelection().removeAllRanges(); hideBar(); renderList();
+  }
+  bar.addEventListener('mousedown', function(e){ e.preventDefault(); });   // keep the selection
+  bar.querySelectorAll('.sw').forEach(function(s){
+    s.addEventListener('click', function(){
+      var c = s.dataset.c;
+      if (activeId){
+        var h = hls.filter(function(x){ return x.id === activeId; })[0];
+        if (h){ h.c = c; save('hld-hl', hls);
+          document.querySelectorAll('mark.hl[data-hl="' + h.id + '"]').forEach(function(m){ m.className = 'hl hl-' + c; }); }
+        lastColor = c; save('hld-hl-color', c); hideBar(); renderList();
+      } else addHighlight(c);
+    });
+  });
+  rmBtn.addEventListener('click', function(){
+    if (!activeId) return;
+    unwrap(activeId); hls = hls.filter(function(x){ return x.id !== activeId; }); save('hld-hl', hls); hideBar(); renderList();
+  });
+  document.addEventListener('mouseup', function(e){ if (!bar.contains(e.target)) setTimeout(checkSelection, 10); });
+  document.addEventListener('touchend', function(e){ if (!bar.contains(e.target)) setTimeout(checkSelection, 250); });
+  document.addEventListener('selectionchange', function(){
+    clearTimeout(checkSelection._t); checkSelection._t = setTimeout(function(){
+      var s = window.getSelection(); if (s.rangeCount && !s.isCollapsed) checkSelection(); }, 400);
+  });
+  document.addEventListener('click', function(e){
+    var m = e.target.closest && e.target.closest('mark.hl');
+    if (m && window.getSelection().isCollapsed){
+      var h = hls.filter(function(x){ return x.id === m.dataset.hl; })[0]; if (!h) return;
+      pending = null; activeId = h.id; showBar(m.getBoundingClientRect(), true, h.c);
+    } else if (!bar.contains(e.target) && window.getSelection().isCollapsed) hideBar();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { hideBar(); panel.classList.remove('open'); }
+    if ((e.key === 'h' || e.key === 'H') && pending && !e.ctrlKey && !e.metaKey && document.activeElement !== q){ e.preventDefault(); addHighlight(lastColor); }
+  });
+  window.addEventListener('resize', hideBar);
+  // ---- "My highlights" panel ----
+  var panel = document.getElementById('hlpanel'), list = document.getElementById('hllist'), openBtn = document.getElementById('hlopen');
+  function renderList(){
+    openBtn.textContent = '✎ My highlights (' + hls.length + ')';
+    list.innerHTML = '';
+    if (!hls.length){ list.innerHTML = '<p class="none">No highlights yet. Select some text in the notes and pick a colour.</p>'; return; }
+    var order = sections.map(function(s){ return s.id; });
+    var sorted = hls.slice().sort(function(a, b){ return (order.indexOf(a.sec) - order.indexOf(b.sec)) || (a.start - b.start); });
+    var lastSec = null;
+    sorted.forEach(function(h){
+      if (h.sec !== lastSec){
+        lastSec = h.sec; var t = document.querySelector('#' + h.sec + ' h2'), k = document.querySelector('#' + h.sec + ' .kicker');
+        var h5 = document.createElement('h5'); h5.textContent = (k ? k.textContent + ' · ' : '') + (t ? t.textContent : h.sec); list.appendChild(h5);
+      }
+      var it = document.createElement('button'); it.type = 'button'; it.className = 'it ' + h.c;
+      it.textContent = h.text.length > 220 ? h.text.slice(0, 220) + '…' : h.text;
+      it.addEventListener('click', function(){
+        if (q.value){ q.value = ''; q.dispatchEvent(new Event('input')); }
+        var m = document.querySelector('mark.hl[data-hl="' + h.id + '"]'); if (!m) return;
+        panel.classList.remove('open'); document.body.classList.remove('nav-open');
+        window.scrollTo({ top: m.getBoundingClientRect().top + window.pageYOffset - window.innerHeight / 3, behavior: 'instant' });
+        var ms = document.querySelectorAll('mark.hl[data-hl="' + h.id + '"]');
+        ms.forEach(function(x){ x.classList.add('flash'); });
+        setTimeout(function(){ ms.forEach(function(x){ x.classList.remove('flash'); }); }, 1600);
+      });
+      list.appendChild(it);
+    });
+  }
+  openBtn.addEventListener('click', function(){ renderList(); panel.classList.add('open'); });
+  document.getElementById('hlclose').addEventListener('click', function(){ panel.classList.remove('open'); });
+  document.getElementById('hlclear').addEventListener('click', function(){
+    if (!hls.length || !confirm('Remove all ' + hls.length + ' highlights?')) return;
+    hls.forEach(function(h){ unwrap(h.id); }); hls = []; save('hld-hl', hls); renderList();
+  });
+  restore(); renderList();
   document.getElementById('menu').addEventListener('click', function(){ document.body.classList.toggle('nav-open'); });
 })();
 </script>
